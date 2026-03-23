@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap');
+
+body{
+    font-family: "Poppins", sans-serif;
+}
+
+@import "tailwindcss";
+@plugin "daisyui";
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: oklch(55% 0.22 25); /* #D32F2F */
+  --color-primary-content: oklch(98% 0.01 25);
+
+  --color-secondary: oklch(30% 0.05 255); /* #1E2A38 */
+  --color-secondary-content: oklch(98% 0.01 255);
+
+  --color-accent: oklch(35% 0.06 240); /* #2C3E50 */
+  --color-accent-content: oklch(98% 0.01 240);
+
+  --color-neutral: oklch(20% 0.02 255); /* #111827 */
+  --color-neutral-content: oklch(98% 0.01 255);
+
+  --color-info: oklch(65% 0.15 240);
+  --color-info-content: oklch(98% 0.01 240);
+
+  --color-success: oklch(70% 0.18 145);
+  --color-success-content: oklch(98% 0.01 145);
+
+  --color-warning: oklch(80% 0.18 85);
+  --color-warning-content: oklch(25% 0.05 85);
+
+  --color-error: oklch(60% 0.25 25);
+  --color-error-content: oklch(98% 0.01 25);
+
+  --color-base-100: oklch(96% 0.01 255); /* #F4F5F7 */
+  --color-base-200: oklch(92% 0.015 255);
+  --color-base-300: oklch(88% 0.02 255);
+  --color-base-content: oklch(25% 0.03 255);
+}
