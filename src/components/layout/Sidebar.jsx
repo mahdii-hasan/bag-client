@@ -1,11 +1,12 @@
-import React from 'react';
+import React from "react";
+import Categories from "../home/categories";
 
 const sidebar = () => {
-    return (
-        <div>
-            sidebar
-        </div>
-    );
+  return (
+    <div className="w-full">
+      <Categories />
+    </div>
+  );
 };
 
 export default sidebar;
