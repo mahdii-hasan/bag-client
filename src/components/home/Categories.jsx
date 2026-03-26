@@ -17,7 +17,7 @@ const Categories = () => {
       </div>
 
       <div className="py-2">
-        {isLoading && <Skeleton count={5} height="h-6" />}
+        {isLoading && <Skeleton count={5} height="h-6" sectionClass="space-y-2"/>}
 
         {isError && (
           <p className="text-red-500 text-sm">Failed to load categories</p>
