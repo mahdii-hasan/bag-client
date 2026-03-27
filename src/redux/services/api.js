@@ -58,7 +58,7 @@ export const api = createApi({
 
   baseQuery: baseQueryWithGlobalError, // ✅ IMPORTANT
 
-  tagTypes: ["categories", "User", "Product", "Order"],
+  tagTypes: ["categories", "User", "Product", "Order", "promotion"],
 
   endpoints: (builder) => ({
     // ✅ Get categories
@@ -67,19 +67,24 @@ export const api = createApi({
       providesTags: ["categories"],
     }),
 
-    // ✅ Get all products
+    // Get all products
     getProducts: builder.query({
-      query: () => "/products",
+      query: (params) => `/products?${new URLSearchParams(params).toString()}`,
       providesTags: ["Product"],
     }),
 
-    // ✅ Get single product
+    // Get single product
     getProduct: builder.query({
       query: (id) => `/products/${id}`,
       providesTags: ["Product"],
     }),
+    // Get all promotions
+    getPromotions: builder.query({
+      query: (params) => `/promotions?${new URLSearchParams(params).toString()}`,
+      providesTags: ["promotion"],
+    }),
 
-    // ✅ Create product
+    // Create product
     createProduct: builder.mutation({
       query: (data) => ({
         url: "/products",
@@ -91,10 +96,11 @@ export const api = createApi({
   }),
 });
 
-// ✅ Export hooks
+// Export hooks
 export const {
   useGetCategoriesQuery,
   useGetProductsQuery,
   useGetProductQuery,
+  useGetPromotionsQuery,
   useCreateProductMutation,
 } = api;

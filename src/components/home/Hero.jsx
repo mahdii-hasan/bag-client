@@ -1,6 +1,7 @@
 import React from 'react';
 import BannerSlider from './BannerSlider';
 import PromoCard from './PromoCart';
+import HeroPromoSection from './HeroPromoSection';
 
 const Hero = () => {
     return (
@@ -10,9 +11,8 @@ const Hero = () => {
                 <BannerSlider/>
             </div>
             {/* hero offer section */}
-            <div className="flex gap-2 md:space-y-3 md:block md:col-span-4 pt-2 md:pt-0">
-                <PromoCard/>
-                <PromoCard/>
+            <div className="md:col-span-4 pt-2 md:pt-0">
+                <HeroPromoSection/>
             </div>
         </div>
     );

@@ -1,18 +1,17 @@
 import { Link } from "react-router"; // ✅ react-router-dom
 import { FaArrowRight, FaBoxOpen } from "react-icons/fa";
-import ProductCard from "../ui/ProductCard";
 import { useGetProductsQuery } from "../../redux/services/api";
 import Skeleton from "../ui/Skeleton";
 import { useEffect } from "react";
 import { toast } from "react-hot-toast";
 import Error from "./Error";
+import SecondaryProductCard from "../ui/SecondaryProductCard";
 
 const NewArrivalsProduct = ({ title = "New Arrivals", link = "/shop" }) => {
-  const { isLoading, data, isError, error, refetch } = useGetProductsQuery();
+  const { isLoading, data, isError, error, refetch } = useGetProductsQuery({ limit: 8, sort: '-createdAt' });
 
   // ✅ Safely extract products array
   const products = data?.data?.data;
-  const first8Products = Array.isArray(products) ? products.slice(0, 8) : [];
 
   // ✅ Toast for errors (prevent duplicates)
   useEffect(() => {
@@ -45,7 +44,7 @@ const NewArrivalsProduct = ({ title = "New Arrivals", link = "/shop" }) => {
       {isLoading && (
         <Skeleton
           count={8}
-          height="h-90"
+          height="h-70"
           sectionClass="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-4 lg:gap-5"
         />
       )}
@@ -61,10 +60,10 @@ const NewArrivalsProduct = ({ title = "New Arrivals", link = "/shop" }) => {
       )}
 
       {/* Success */}
-      {!isLoading && !isError && first8Products.length > 0 ? (
+      {!isLoading && !isError && products.length > 0 ? (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-4 lg:gap-5">
-          {first8Products.map((product) => (
-            <ProductCard key={product._id} product={product} />
+          {products.map((product) => (
+            <SecondaryProductCard key={product._id} product={product} />
           ))}
         </div>
       ) : (

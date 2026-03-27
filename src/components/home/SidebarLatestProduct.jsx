@@ -3,10 +3,9 @@ import { useGetProductsQuery } from "../../redux/services/api";
 import Skeleton from "../ui/Skeleton";
 
 const SidebarLatestProduct = () => {
-  const { data, isLoading } = useGetProductsQuery();
+  const { data, isLoading, isError, refetch } = useGetProductsQuery({ limit: 4, sort: '-createdAt' });
 
-  const products = data?.data?.data || [];
-  const latestProducts = products.slice(0, 4); // ✅ only 4
+  const products = data?.data?.data || []; 
 
   return (
     <div className="border border-base-200 rounded-sm">
@@ -19,10 +18,19 @@ const SidebarLatestProduct = () => {
       {isLoading && (
         <Skeleton height="h-16" count={4} sectionClass="space-y-2"/>
       )}
+      {/* Error */}
+      {isError && (
+        <Error
+          icon={<FaBoxOpen size={28} />}
+          message="Failed to load products"
+          refetch={refetch}
+          isFetching={isLoading}
+        />
+      )}
 
       {/* Product List */}
       <div className="flex flex-col gap-2">
-        {latestProducts.map((product) => (
+        {products.map((product) => (
           <SidebarProductCard key={product._id} product={product} />
         ))}
       </div>
