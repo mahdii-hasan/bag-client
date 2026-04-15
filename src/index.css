@@ -4,6 +4,10 @@ body{
     font-family: "Poppins", sans-serif;
 }
 
+.active{
+  border-bottom: 2px solid #D32F2F;
+}
+
 /* Hide scrollbar by default */
 .custom-scroll::-webkit-scrollbar {
   width: 0px;

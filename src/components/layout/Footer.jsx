@@ -9,6 +9,7 @@ import logo from "../../../public/fav.png";
 import Button from "../ui/Button";
 
 const Footer = () => {
+  
   return (
     
       <footer className="bg-gray-900 text-gray-300 pt-10">

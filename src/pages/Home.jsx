@@ -1,11 +1,8 @@
-import { FaShoppingCart } from "react-icons/fa";
 import Hero from "../components/home/Hero";
 import OfferBanner from "../components/home/OfferBanner";
 import ProductQualityBanner from "../components/home/ProductQualityBanner";
 import FeatureProductItems from "../components/layout/FeatureProduct";
-import Navbar from "../components/layout/Navbar";
 import Sidebar from "../components/layout/Sidebar";
-import Button from "../components/ui/Button";
 import NewArrivalsProduct from "../components/layout/NewArrivalsProduct";
 
 const Home = () => {

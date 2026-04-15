@@ -8,7 +8,7 @@ import {
 } from "react-icons/fa";
 import Button from "./Button";
 
-const ProductCard = ({ product }) => {
+const PrimaryProductCard = ({ product }) => {
   const truncate = (text, maxLength) => {
     return text.length > maxLength ? text.slice(0, maxLength) + "..." : text;
   };
@@ -89,4 +89,4 @@ const ProductCard = ({ product }) => {
   );
 };
 
-export default ProductCard;
+export default PrimaryProductCard;
